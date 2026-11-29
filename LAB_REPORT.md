@@ -6,25 +6,32 @@ At each milestone, copy the observed results under **Checkpoint**, then answer t
 
 ### Checkpoint 1 · Evidence
 
-- GitHub repository URL:
-- Expected model version:
-- Three class labels:
-- First pushed commit SHA:
+- GitHub repository URL: https://github.com/nurhafisha/ai53-leaf-phase2.git
+- Expected model version: phase1-reference-v1
+- Three class labels: `angular_leaf_spot`, `bean_rust`, `healthy`
+- First pushed commit SHA: 9fb18d8222c9a19f7c2663781802d2131d855dc3
 
 ### Question 1 · Explanation
 
-Answer:
+Answer: The model version (phase1-reference-v1) identifies the specific trained model artifact (weights, architecture, and inference behavior) being deployed, while the Git SHA (9fb18d8222c9a19f7c2663781802d2131d855dc3) identifies the exact snapshot of the source code repository at that point in time.
 
 ## Milestone 2 · Serve predictions with FastAPI
 
 ### Checkpoint 2 · Evidence
 
-- Final API test count after TODO 1:
-- Browser prediction JSON for `data/current/leaf-01.jpg` (`UNAVAILABLE` and the error shown if the page gives no prediction):
+{
+  "label": "angular_leaf_spot",
+  "confidence": 0.5016347169876099,
+  "model_version": "phase1-reference-v1"
+}
+
+Confidence is 0.50, so the model is only about 50% sure.
 
 ### Question 2 · Explanation
 
-Answer:
+Answer: 
+- /health = "the server is up", /ready = "the server is up and the model is loaded, so it can really make predictions."
+- The model version is included in each prediction so we can trace which model produced it. This helps when debugging wrong predictions, comparing versions, and making sure the deployed model is the one we expect.
 
 ## Milestone 3 · Run tests and build in GitHub Actions
 
