@@ -37,37 +37,37 @@ Answer:
 
 ### Checkpoint 3 · Evidence
 
-- Local branch:
-- Local commit SHA:
-- Local API test count:
+- Local branch: main
+- Local commit SHA: bfc09b211374305086c538faabdecd7d51bd4228
+- Local API test count: 7 passed
 - Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`):
-- Actions run URL:
-- `tests` job status:
-- `docker-build` job status:
+- Actions run URL: https://github.com/nurhafisha/ai53-leaf-phase2/actions/runs/46259962304
+- `tests` job status: succeeded
+- `docker-build` job status: succeeded
 - Container smoke result or first failed CI step:
 
 For the two job statuses, use `PASS`, `FAIL`, `PENDING`, `SKIPPED`, `CANCELLED` or `UNAVAILABLE`. Use `SKIPPED` when Actions shows that a job was skipped. Use `UNAVAILABLE` for missing CI evidence.
 
 ### Question 3 · Explanation
 
-Answer:
+Answer: needs: tests is to enforces job ordering and acts as a safety gate so downstream jobs (like building or deploying) only start after the tests job succeeds, while re-running checks on main verifies the new combined state created after merging.
 
 ## Milestone 4 · Verify a staging release
 
 ### Checkpoint 4 · Evidence
 
-- Mode (`RENDER` or `LOCAL`):
-- Target URL:
-- Tested commit SHA:
-- Expected model version from Checkpoint 1:
-- Observed model version from `/ready` (`UNAVAILABLE` if it returned none):
-- Smoke check result (`PASS` or `FAIL`):
-- First error, if any:
-- Earlier Render attempt, if switching to local (URL if available and reason for switching):
+- Mode: LOCAL
+- Target URL: http://127.0.0.1:8000
+- Tested commit SHA: your git rev-parse HEAD (same as Checkpoint 3)
+- Expected model version: phase1-reference-v1
+- Observed model version from /ready: phase1-reference-v1
+- Smoke check result: PASS
+- First error: none
+- Earlier Render attempt: none (went straight to local)
 
 ### Question 4 · Explanation
 
-Answer:
+Answer: No. /health only shows the server is running. An unexpected model version means the service is predicting with a different model than the one we tested, so its results can't be trusted. First I would compare the deployed commit SHA with the one from Checkpoint 3, then check /ready and the model file in that commit to find where the wrong version came from.
 
 ## Milestone 5 · Compare input distributions
 
