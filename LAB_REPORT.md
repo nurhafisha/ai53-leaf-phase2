@@ -77,11 +77,14 @@ Fill each row from its own `summary.json`. Use the file from the CURRENT report 
 
 | Batch | Reference mean (`reference_mean`) | Batch mean (`current_mean`) | Method | Score | Threshold | Result (`DRIFT` or `NO DRIFT`) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CURRENT` | | | | | | |
-| `SHIFTED` | | | | | | |
+| `CURRENT` | 0.4724440528104574| 0.47574189751633994| K-S p_value | 0.8079631540901643 | 0.05 |NO DRIFT |
+| `SHIFTED` |0.4724440528104574 | 0.16466240836601304| K-S p_value | 1.6911233892144742e-17| 0.05| DROFT |
 
-- Final full test count:
+- Final full test count: 9 passed
 
 ### Question 5 · Explanation
 
-Answer:
+Answer: 
+- The mean on the current batch is almost the same so nothing is suspicious so is a no drift while the shifted batch the mean is 0.165 vs 0.473 so the photos are about 3x darker.p = 1.7e-17 and that's far below 0.05 so it drift.
+- When taking picture during night, cloudy weather, model of phone or camera
+- Because a label is a true answer and accuracy = how often the model's prediction matches the true answer. So without that accuracy might have dropped.
